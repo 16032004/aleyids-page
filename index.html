@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>yatziri</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fffdfc; /* base clarita */
+      color: #3c2244;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* FONDO TIPO PATRÓN PASTEL + DORADO */
+    #pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-color: #fffdfc;
+      background-image:
+        /* lunares rosa */
+        radial-gradient(circle at 10% 20%, #ffc8dd 0 14px, transparent 15px),
+        radial-gradient(circle at 75% 18%, #ffafcc 0 12px, transparent 13px),
+        radial-gradient(circle at 20% 75%, #ffd6a5 0 13px, transparent 14px),
+        radial-gradient(circle at 80% 70%, #cdeffd 0 12px, transparent 13px),
+        radial-gradient(circle at 40% 45%, #ffe5f1 0 10px, transparent 11px),
+        /* puntitos "dorados" tipo glitter */
+        radial-gradient(circle at 15% 50%, #f3c96b 0 4px, transparent 5px),
+        radial-gradient(circle at 60% 80%, #f2bf5a 0 5px, transparent 6px),
+        radial-gradient(circle at 85% 40%, #f7d57c 0 4px, transparent 5px),
+        radial-gradient(circle at 35% 15%, #f7d57c 0 3px, transparent 4px);
+      background-size: 220px 220px;
+      opacity: 0.9;
+    }
+
+    canvas#flowers {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    #title-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #title {
+      display: inline-flex;
+      gap: 0.25rem;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #5b326e;
+      text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 8px 18px rgba(129, 76, 159, 0.3);
+    }
+
+    .letter {
+      position: relative;
+      pointer-events: auto;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(40px) scale(0.9);
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+    }
+
+    .letter.enter {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter.jump {
+      animation: jump 0.4s ease-out;
+    }
+
+    @keyframes jump {
+      0%   { transform: translateY(0) scale(1); }
+      30%  { transform: translateY(-18px) scale(1.06); }
+      60%  { transform: translateY(4px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    #hint {
+      position: absolute;
+      bottom: 16px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.65;
+      color: #4b3a56;
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- patrón pastel detrás de todo -->
+    <div id="pattern"></div>
+
+    <!-- flores animadas -->
+    <canvas id="flowers"></canvas>
+
+    <!-- título -->
+    <div id="title-container">
+      <div id="title"></div>
+    </div>
+
+    <div id="hint">
+      Haz click en las letras para que salten · Toca una flor para que desaparezca 🌸
+    </div>
+
+    <!-- música -->
+    <audio id="bg-music" src="audio/Desire.mp3" loop autoplay></audio>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
