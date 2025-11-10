@@ -1,7 +1,7 @@
 // ===============================
 // CONFIGURACIÓN GENERAL
 // ===============================
-const PROJECT_NAME = "yatziri"; // cambia aquí si quieres otro texto
+const PROJECT_NAME = "ALEYDIS"; // cambia aquí si quieres otro texto
 
 // Música de fondo
 const bgMusic = document.getElementById("bg-music");
